@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simple Service Communications</title>
+  <title>CareCall emergency contact QR codes and check-ins | Simple Service Communications</title>
+  <meta name="description" content="CareCall from Simple Service Communications: an emergency contact QR code your loved one wears, one-touch video check-ins at home, plus telecom and IT support for small businesses." />
   <link rel="icon" type="image/png" href="images/favicon.png" />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
   <style>
@@ -366,6 +367,58 @@
       line-height: 1.8;
     }
 
+    /* ── CareCall (lead offer) ── */
+    #carecall { background: var(--bg-mid); position: relative; overflow: hidden; }
+    .cc-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 60px;
+      align-items: center;
+      margin-top: 36px;
+    }
+    @media (max-width: 800px) { .cc-grid { grid-template-columns: 1fr; gap: 36px; } }
+    .cc-sticker-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .cc-sticker {
+      width: 260px;
+      max-width: 100%;
+      background: #fff;
+      color: #000;
+      border: 5px solid #000;
+      border-radius: 26px;
+      overflow: hidden;
+      text-align: center;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 900;
+      box-shadow: 0 0 40px rgba(255,140,0,0.35);
+      transform: rotate(-3deg);
+    }
+    .cc-sticker .band { background: #000; color: #fff; padding: 10px 6px; font-size: 21px; letter-spacing: 0.02em; }
+    .cc-sticker img { width: 170px; height: 170px; display: block; margin: 8px auto 2px; }
+    .cc-sticker .line { font-size: 13px; padding: 0 6px 10px; }
+    .cc-caption { font-size: 11px; color: var(--text-muted); letter-spacing: 0.08em; text-align: center; max-width: 280px; }
+    .cc-steps {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .cc-step .step-num {
+      font-family: var(--font-head);
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--neon);
+      text-shadow: 0 0 10px var(--neon-glow);
+      display: block;
+      margin-bottom: 10px;
+    }
+    .cc-two {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 700px) { .cc-two { grid-template-columns: 1fr; } }
+
     /* ── About ── */
     #about { background: var(--bg-mid); }
     .about-inner {
@@ -645,6 +698,7 @@
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-links" id="navLinks">
+        <li><a href="#carecall">CareCall</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#care">Elder Care</a></li>
         <li><a href="#about">About</a></li>
@@ -665,15 +719,94 @@
       </div>
 
       <h1 class="hero-tagline">
-        Tech support that<br/><span>actually shows up.</span>
+        If they ever need help,<br/><span>one scan reaches you.</span>
       </h1>
       <p class="hero-sub">
-        Telecommunications, logistics, and IT peace-of-mind for small businesses —
-        and families caring for loved ones from a distance.
+        CareCall keeps the people you look after connected to you: an emergency
+        contact QR code they wear, and one-touch video check-ins at home.
+        From the telecom and IT team that actually shows up.
       </p>
-      <a href="#contact" class="btn">Get In Touch</a>
+      <a href="#carecall" class="btn">See How CareCall Works</a>
       &nbsp;&nbsp;
-      <a href="#services" class="btn btn-amber">Our Services</a>
+      <a href="#contact" class="btn btn-amber">Get In Touch</a>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ██ CARECALL ██ -->
+  <section id="carecall">
+    <div class="section-inner">
+      <p class="section-label">// CareCall QR</p>
+      <h2 class="section-title">An Emergency Contact They Can't Lose</h2>
+
+      <div class="cc-grid">
+        <div>
+          <p class="section-body">
+            A CareCall QR code goes on a sticker, a tag or a shirt. If your loved one
+            is lost, confused or hurt, anyone with a phone can scan it and see exactly
+            who to call. No app, no account, no searching through a wallet.
+          </p>
+          <ul class="care-list">
+            <li>One big button calls you first, with backup contacts underneath</li>
+            <li>Short notes a stranger needs: "I can't read", "I may not answer questions"</li>
+            <li>Change phone numbers and notes any time. The printed code never changes</li>
+            <li>Optional text to you the moment the code is scanned</li>
+            <li>The person helping can send you their location with one tap</li>
+            <li>Lost a sticker? Pause the code and nothing is shown</li>
+          </ul>
+          <div class="mt-32">
+            <a href="#contact" class="btn">Ask About CareCall QR</a>
+          </div>
+        </div>
+
+        <div class="cc-sticker-wrap">
+          <div class="cc-sticker" aria-label="Example CareCall QR sticker">
+            <div class="band">IF I NEED HELP</div>
+            <img src="images/carecall-qr-demo.svg" alt="Example QR code" />
+            <div class="line">SCAN TO CALL MY FAMILY</div>
+          </div>
+          <p class="cc-caption">EXAMPLE STICKER. THIS ONE JUST OPENS THIS PAGE.</p>
+        </div>
+      </div>
+
+      <div class="cc-steps">
+        <div class="service-card cc-step">
+          <span class="step-num">01</span>
+          <h3>We Set It Up</h3>
+          <p>Tell us who to call and what a helper should know. We create the code and send you stickers or print-ready artwork for a shirt.</p>
+        </div>
+        <div class="service-card cc-step">
+          <span class="step-num">02</span>
+          <h3>They Wear It</h3>
+          <p>On a jacket, a backpack, a walker, a phone case. It needs no battery, no charging and no signal of its own.</p>
+        </div>
+        <div class="service-card cc-step">
+          <span class="step-num">03</span>
+          <h3>You Keep It Current</h3>
+          <p>Sign in with your PIN from any phone to change contacts or notes. Forgot the PIN? We email you a new one.</p>
+        </div>
+      </div>
+
+      <div class="cc-two">
+        <div class="care-visual" style="text-align:left;">
+          <h4>CareCall Video Check-Ins</h4>
+          <p style="font-size:13px; color:var(--text-dim);">
+            A tablet at home that shows faces, not menus. Your loved one touches a face
+            to start a video call, with nothing to read and nothing to remember. If the
+            call is missed, that person gets a text. If too long passes with no one
+            connecting, the family is told.
+          </p>
+        </div>
+        <div class="care-visual" style="text-align:left;">
+          <h4>For Care Agencies &amp; Organizations</h4>
+          <p style="font-size:13px; color:var(--text-dim);">
+            Looking after many people? You get your own CareCall QR account to create
+            and manage a code for each client, with each family able to keep their own
+            page up to date. Ask us about agency accounts.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -891,6 +1024,9 @@
               <label for="topic">I'm Interested In</label>
               <select id="topic" name="topic" required>
                 <option value="" disabled selected>— Select a topic —</option>
+                <option value="CareCall QR Emergency Contact Code">CareCall QR Emergency Contact Code</option>
+                <option value="CareCall Video Check-Ins">CareCall Video Check-Ins</option>
+                <option value="CareCall for an Agency or Organization">CareCall for an Agency or Organization</option>
                 <option value="Elderly / Family Care Solutions">Elderly / Family Care Solutions</option>
                 <option value="Telecom Setup or Support">Telecom Setup or Support</option>
                 <option value="IT Logistics for My Business">IT Logistics for My Business</option>
@@ -924,12 +1060,12 @@
       <span class="logo-fallback">SIMPLE SERVICE COMMUNICATIONS</span>
     </div>
     <p>
-      &copy; 2026 Simple Service Communications &nbsp;·&nbsp;
+      &copy; 2026 Simple Service Communications LLC &nbsp;·&nbsp;
       <a href="mailto:hello@simpleservicecompany.com">hello@simpleservicecompany.com</a>
       &nbsp;·&nbsp; <a href="tel:+15392187678">(539) 218-7678</a>
     </p>
     <p style="margin-top:8px; font-size:10px; opacity:0.5; letter-spacing:0.1em;">
-      TELECOMMUNICATIONS · IT LOGISTICS · ELDERLY CARE TECHNOLOGY
+      CARECALL · TELECOMMUNICATIONS · IT LOGISTICS · ELDERLY CARE TECHNOLOGY
     </p>
     <p style="margin-top:12px;">
       <a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms &amp; Conditions</a>
