@@ -82,6 +82,7 @@ section{padding:84px 0}
 @media(max-width:640px){.hamburger{display:flex}.nav-links{display:none;position:absolute;top:78px;left:0;right:0;background:#1F2328;flex-direction:column;align-items:stretch;gap:0;padding:8px 0;box-shadow:0 10px 24px rgba(0,0,0,.5)}.nav-links.open{display:flex}.nav-links a{display:block;padding:14px 24px;border-bottom:1px solid rgba(255,255,255,.08)}.nav-links a.cta{margin:10px 24px;text-align:center}.form-row{grid-template-columns:1fr}.stat-row{grid-template-columns:1fr}.strip a{padding:4px 14px}}
 .btn{clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);padding:14px 34px}.btn.alt,.btn-amber{clip-path:none;border-radius:0}
 .service-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(31,35,40,.12)}.kicker{color:#F6A623}.section-label{color:#B83F00}</style>
+<script>/* Old sample stickers point at /#carecall, which now has its own page. */if(location.hash==='#carecall')location.replace('carecall.html');</script>
 </head>
 <body>
   <header class="site-header"><div class="wrap">
@@ -273,6 +274,7 @@ section{padding:84px 0}
               <select id="topic" name="topic" required>
                 <option value="" disabled selected>— Select a topic —</option>
                 <option value="CareCall QR Emergency Contact Code">CareCall QR Emergency Contact Code</option>
+                <option value="QR Codes: Links, WiFi, Contact Cards">QR Codes: Links, WiFi, Contact Cards</option>
                 <option value="CareCall Video Check-Ins">CareCall Video Check-Ins</option>
                 <option value="CareCall for an Agency or Organization">CareCall for an Agency or Organization</option>
                 <option value="Elderly / Family Care Solutions">Elderly / Family Care Solutions</option>
@@ -290,11 +292,13 @@ section{padding:84px 0}
               <textarea id="message" name="message" placeholder="Describe what you're looking for or the problem you're trying to solve..." required></textarea>
             </div>
 
+            <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off" /></div>
+
             <button type="submit" class="form-submit" id="submitBtn">
               Send Message
             </button>
 
-            <div id="form-status"></div>
+            <div id="form-status" role="status"></div>
           </form>
         </div>
       </div>
@@ -313,100 +317,39 @@ section{padding:84px 0}
     navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{hamburger.classList.remove('open');navLinks.classList.remove('open');}));
   </script>
 
-  <!-- ██ SMTP2GO FORM SCRIPT ██ -->
+  <!-- ██ CONTACT FORM ██ -->
   <script>
-    /*
-     * ──────────────────────────────────────────────────────────────────────────
-     *  SMTP2GO CONFIGURATION
-     *  Replace the values below with your own SMTP2GO API key and email details.
-     *  Sign up free at https://www.smtp2go.com
-     * ──────────────────────────────────────────────────────────────────────────
-     */
-    const SMTP2GO_CONFIG = {
-      apiKey:    'YOUR_SMTP2GO_API_KEY',        // ← paste your API key here
-      sender:    'website@simpleservicecomm.com', // ← your verified sender address
-      recipient: 'hello@simpleservicecompany.com',   // ← where leads should land
-      senderName: 'Simple Service Communications Website'
-    };
+    // The form posts to our own QR server, which holds the email key. Never put a key in this page.
+    const CONTACT_URL = (location.hostname === 'localhost' ? 'http://localhost:5068' : 'https://qr.simpleservicecompany.com') + '/api/contact';
 
     document.getElementById('contactForm').addEventListener('submit', async function (e) {
       e.preventDefault();
-
-      const btn    = document.getElementById('submitBtn');
+      const btn = document.getElementById('submitBtn');
       const status = document.getElementById('form-status');
+      const v = (id) => document.getElementById(id).value.trim();
+      const say = (kind, text) => { status.className = kind; status.textContent = text; status.style.display = 'block'; };
 
-      // Basic validation
-      const fname   = document.getElementById('fname').value.trim();
-      const lname   = document.getElementById('lname').value.trim();
-      const email   = document.getElementById('email').value.trim();
-      const phone   = document.getElementById('phone').value.trim();
-      const topic   = document.getElementById('topic').value;
-      const message = document.getElementById('message').value.trim();
-
-      if (!fname || !lname || !email || !topic || !message) {
-        status.className = 'error';
-        status.textContent = '▸ Please fill in all required fields.';
-        status.style.display = 'block';
-        return;
-      }
+      if (!v('fname') || !v('lname') || !v('email') || !v('topic') || !v('message')) return say('error', 'Please fill in all required fields.');
 
       btn.disabled = true;
-      btn.textContent = 'TRANSMITTING...';
+      btn.textContent = 'Sending...';
       status.style.display = 'none';
-
-      const body = [
-        `Name:    ${fname} ${lname}`,
-        `Email:   ${email}`,
-        `Phone:   ${phone || 'Not provided'}`,
-        `Topic:   ${topic}`,
-        ``,
-        `Message:`,
-        message
-      ].join('\n');
-
-      const htmlBody = `
-        <div style="font-family:monospace; background:#0e0700; color:#f0c060; padding:24px; border:1px solid #5a2e00;">
-          <h2 style="color:#ff8c00; margin-bottom:16px;">New Contact Form Submission</h2>
-          <table style="border-collapse:collapse; width:100%;">
-            <tr><td style="padding:6px 16px 6px 0; color:#9a6830; white-space:nowrap;">Name</td><td style="padding:6px 0;">${fname} ${lname}</td></tr>
-            <tr><td style="padding:6px 16px 6px 0; color:#9a6830; white-space:nowrap;">Email</td><td style="padding:6px 0;"><a href="mailto:${email}" style="color:#ff8c00;">${email}</a></td></tr>
-            <tr><td style="padding:6px 16px 6px 0; color:#9a6830; white-space:nowrap;">Phone</td><td style="padding:6px 0;">${phone || 'Not provided'}</td></tr>
-            <tr><td style="padding:6px 16px 6px 0; color:#9a6830; white-space:nowrap;">Topic</td><td style="padding:6px 0;">${topic}</td></tr>
-          </table>
-          <hr style="border-color:#5a2e00; margin:16px 0;" />
-          <p style="color:#9a6830; margin-bottom:8px;">Message:</p>
-          <p style="color:#f0c060; white-space:pre-wrap;">${message.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</p>
-        </div>`;
-
       try {
-        const res = await fetch('https://api.smtp2go.com/v3/email/send', {
+        const res = await fetch(CONTACT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            api_key:  SMTP2GO_CONFIG.apiKey,
-            to:       [`${SMTP2GO_CONFIG.recipient}`],
-            sender:   `${SMTP2GO_CONFIG.senderName} <${SMTP2GO_CONFIG.sender}>`,
-            subject:  `[SSC Website] New inquiry — ${topic}`,
-            text_body: body,
-            html_body: htmlBody
-          })
+          body: JSON.stringify({ name: v('fname') + ' ' + v('lname'), email: v('email'), phone: v('phone'), topic: v('topic'), message: v('message'), website: v('website') })
         });
-
-        const data = await res.json();
-
-        if (data.data && data.data.succeeded === 1) {
-          status.className = 'success';
-          status.textContent = '▸ Message sent. We\'ll be in touch within one business day.';
-          document.getElementById('contactForm').reset();
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          say('success', "Message sent. We'll be in touch within one business day.");
+          this.reset();
         } else {
-          throw new Error(data.data?.error || 'Unexpected response');
+          say('error', data.error || 'Something went wrong. Please email us directly at hello@simpleservicecompany.com');
         }
       } catch (err) {
-        status.className = 'error';
-        status.textContent = '▸ Something went wrong. Please email us directly at hello@simpleservicecompany.com';
-        console.error(err);
+        say('error', 'Something went wrong. Please email us directly at hello@simpleservicecompany.com');
       }
-
       btn.disabled = false;
       btn.textContent = 'Send Message';
     });
