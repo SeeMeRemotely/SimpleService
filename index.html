@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CareCall emergency contact QR codes and check-ins | Simple Service Communications</title>
-  <meta name="description" content="CareCall from Simple Service Communications: an emergency contact QR code your loved one wears, one-touch video check-ins at home, plus telecom and IT support for small businesses." />
+  <title>Simple Service Communications | Telecom, IT &amp; Elder Care Technology</title>
+  <meta name="description" content="Simple Service Communications: telecom setup, IT logistics and remote monitoring for small businesses, plus technology that helps families look after aging loved ones." />
   <link rel="icon" type="image/png" href="images/favicon.png" />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
   <style>
@@ -419,6 +419,21 @@
     }
     @media (max-width: 700px) { .cc-two { grid-template-columns: 1fr; } }
 
+    /* ── Referral-only badge ── */
+    .referral-card { border-color: var(--amber-dim); }
+    .referral-badge {
+      display: inline-block;
+      font-family: var(--font-head);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bg-dark);
+      background: var(--amber);
+      padding: 3px 8px;
+      margin-bottom: 14px;
+      box-shadow: 0 0 10px rgba(255,140,0,0.4);
+    }
+
     /* ── About ── */
     #about { background: var(--bg-mid); }
     .about-inner {
@@ -698,7 +713,8 @@
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#carecall">CareCall</a></li>
+        <li><a href="carecall.html">CareCall</a></li>
+        <li><a href="https://qr.simpleservicecompany.com/">QR Codes</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#care">Elder Care</a></li>
         <li><a href="#about">About</a></li>
@@ -719,94 +735,15 @@
       </div>
 
       <h1 class="hero-tagline">
-        If they ever need help,<br/><span>one scan reaches you.</span>
+        Tech support that<br/><span>actually shows up.</span>
       </h1>
       <p class="hero-sub">
-        CareCall keeps the people you look after connected to you: an emergency
-        contact QR code they wear, and one-touch video check-ins at home.
-        From the telecom and IT team that actually shows up.
+        Telecommunications, logistics, and IT peace-of-mind for small businesses —
+        and families caring for loved ones from a distance.
       </p>
-      <a href="#carecall" class="btn">See How CareCall Works</a>
+      <a href="#services" class="btn">Our Services</a>
       &nbsp;&nbsp;
       <a href="#contact" class="btn btn-amber">Get In Touch</a>
-    </div>
-  </section>
-
-  <hr class="divider" />
-
-  <!-- ██ CARECALL ██ -->
-  <section id="carecall">
-    <div class="section-inner">
-      <p class="section-label">// CareCall QR</p>
-      <h2 class="section-title">An Emergency Contact They Can't Lose</h2>
-
-      <div class="cc-grid">
-        <div>
-          <p class="section-body">
-            A CareCall QR code goes on a sticker, a tag or a shirt. If your loved one
-            is lost, confused or hurt, anyone with a phone can scan it and see exactly
-            who to call. No app, no account, no searching through a wallet.
-          </p>
-          <ul class="care-list">
-            <li>One big button calls you first, with backup contacts underneath</li>
-            <li>Short notes a stranger needs: "I can't read", "I may not answer questions"</li>
-            <li>Change phone numbers and notes any time. The printed code never changes</li>
-            <li>Optional text to you the moment the code is scanned</li>
-            <li>The person helping can send you their location with one tap</li>
-            <li>Lost a sticker? Pause the code and nothing is shown</li>
-          </ul>
-          <div class="mt-32">
-            <a href="#contact" class="btn">Ask About CareCall QR</a>
-          </div>
-        </div>
-
-        <div class="cc-sticker-wrap">
-          <div class="cc-sticker" aria-label="Example CareCall QR sticker">
-            <div class="band">IF I NEED HELP</div>
-            <img src="images/carecall-qr-demo.svg" alt="Example QR code" />
-            <div class="line">SCAN TO CALL MY FAMILY</div>
-          </div>
-          <p class="cc-caption">EXAMPLE STICKER. THIS ONE JUST OPENS THIS PAGE.</p>
-        </div>
-      </div>
-
-      <div class="cc-steps">
-        <div class="service-card cc-step">
-          <span class="step-num">01</span>
-          <h3>We Set It Up</h3>
-          <p>Tell us who to call and what a helper should know. We create the code and send you stickers or print-ready artwork for a shirt.</p>
-        </div>
-        <div class="service-card cc-step">
-          <span class="step-num">02</span>
-          <h3>They Wear It</h3>
-          <p>On a jacket, a backpack, a walker, a phone case. It needs no battery, no charging and no signal of its own.</p>
-        </div>
-        <div class="service-card cc-step">
-          <span class="step-num">03</span>
-          <h3>You Keep It Current</h3>
-          <p>Sign in with your PIN from any phone to change contacts or notes. Forgot the PIN? We email you a new one.</p>
-        </div>
-      </div>
-
-      <div class="cc-two">
-        <div class="care-visual" style="text-align:left;">
-          <h4>CareCall Video Check-Ins</h4>
-          <p style="font-size:13px; color:var(--text-dim);">
-            A tablet at home that shows faces, not menus. Your loved one touches a face
-            to start a video call, with nothing to read and nothing to remember. If the
-            call is missed, that person gets a text. If too long passes with no one
-            connecting, the family is told.
-          </p>
-        </div>
-        <div class="care-visual" style="text-align:left;">
-          <h4>For Care Agencies &amp; Organizations</h4>
-          <p style="font-size:13px; color:var(--text-dim);">
-            Looking after many people? You get your own CareCall QR account to create
-            and manage a code for each client, with each family able to keep their own
-            page up to date. Ask us about agency accounts.
-          </p>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -858,6 +795,13 @@
           <span class="service-icon">🤝</span>
           <h3>Consulting &amp; Planning</h3>
           <p>Not sure what you need? We start with a conversation. Our straightforward assessments help you understand your options without upsells or jargon.</p>
+        </div>
+
+        <div class="service-card referral-card">
+          <span class="referral-badge">By Referral Only</span>
+          <span class="service-icon">🎛️</span>
+          <h3>Custom Phone Systems</h3>
+          <p>Fully custom business phone systems, designed and built around how one company actually works. We take these on by private referral only, and we don't publish pricing or client details. Referred by someone we've worked with? Tell us who in the form below.</p>
         </div>
 
       </div>
@@ -1032,6 +976,7 @@
                 <option value="IT Logistics for My Business">IT Logistics for My Business</option>
                 <option value="Remote Monitoring">Remote Monitoring</option>
                 <option value="Personal Emergency Response (PERS)">Personal Emergency Response (PERS)</option>
+                <option value="Custom Phone System (Referral Only)">Custom Phone System (Referral Only)</option>
                 <option value="General Inquiry">General Inquiry</option>
               </select>
             </div>
